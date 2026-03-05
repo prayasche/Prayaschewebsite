@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRAYASCHE | Effortless Luxury</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --color-bg: #F9F8F6; /* Ivory/Off-white */
+            --color-text: #1A1A1A; /* Soft Black */
+            --color-accent: #8C8680; /* Soft Grey/Beige */
+            --color-white: #FFFFFF;
+            
+            --font-serif: 'Cormorant Garamond', serif;
+            --font-sans: 'Montserrat', sans-serif;
+            
+            --transition-slow: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-fast: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            font-family: var(--font-sans);
+            font-weight: 300;
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-fast);
+        }
+
+        ul { list-style: none; }
+        img { width: 100%; display: block; object-fit: cover; }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3, h4 {
+            font-family: var(--font-serif);
+            font-weight: 400;
+            letter-spacing: 0.05em;
+        }
+
+        .display-text {
+            font-size: clamp(3rem, 8vw, 6rem);
+            line-height: 1.1;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .subtitle {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--color-accent);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 2rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: var(--transition-fast);
+            mix-blend-mode: difference;
+            color: #fff; /* Inverted by mix-blend-mode */
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            letter-spacing: 0.15em;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+        }
+
+        .nav-links a {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0%;
+            height: 1px;
+            background: currentColor;
+            transition: var(--transition-fast);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            width: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.85);
+            animation: slowZoom 20s infinite alternate;
+        }
+
+        @keyframes slowZoom {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        .hero-content {
+            text-align: center;
+            color: var(--color-white);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1.2s ease forwards 0.5s;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            letter-spacing: 0.15em;
+            margin-top: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        /* --- ABOUT / PHILOSOPHY --- */
+        .about {
+            padding: 8rem 4rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text {
+            padding-right: 2rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            color: #444;
+        }
+
+        .about-img {
+            height: 600px;
+            overflow: hidden;
+        }
+
+        .about-img img {
+            height: 100%;
+            transition: var(--transition-slow);
+        }
+
+        .about-img:hover img {
+            transform: scale(1.05);
+        }
+
+        /* --- COLLECTIONS (LOOKBOOK) --- */
+        .collections {
+            padding: 4rem 4rem 8rem;
+        }
+
+        .lookbook-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .lookbook-item {
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        /* Asymmetrical Layout */
+        .item-1 { grid-column: 1 / 7; height: 700px; }
+        .item-2 { grid-column: 8 / 13; height: 500px; margin-top: 100px; }
+        .item-3 { grid-column: 1 / 5; height: 400px; }
+        .item-4 { grid-column: 6 / 13; height: 600px; }
+
+        .lookbook-item img {
+            height: 100%;
+            transition: var(--transition-slow);
+        }
+
+        .lookbook-overlay {
+            position: absolute;
+            bottom: 2rem;
+            left: 2rem;
+            color: var(--color-white);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: var(--transition-fast);
+        }
+
+        .lookbook-item:hover img {
+            transform: scale(1.03);
+        }
+
+        .lookbook-item:hover .lookbook-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- JOURNAL --- */
+        .journal {
+            background-color: #F2F0EB;
+            padding: 8rem 4rem;
+        }
+
+        .journal-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .journal-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 2rem 0;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            transition: var(--transition-fast);
+        }
+
+        .journal-item:hover {
+            padding-left: 1rem;
+            border-bottom: 1px solid var(--color-text);
+        }
+
+        .journal-date {
+            font-size: 0.8rem;
+            color: var(--color-accent);
+            font-family: var(--font-serif);
+            font-style: italic;
+        }
+
+        .journal-title {
+            font-size: 1.5rem;
+            font-family: var(--font-serif);
+        }
+
+        /* --- NEWSLETTER --- */
+        .newsletter {
+            padding: 6rem 2rem;
+            text-align: center;
+            background-color: var(--color-text);
+            color: var(--color-white);
+        }
+
+        .newsletter h2 {
+            color: var(--color-white);
+            margin-bottom: 1rem;
+        }
+
+        .newsletter-form {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .newsletter-input {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            padding: 1rem 0;
+            width: 100%;
+            color: var(--color-white);
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .newsletter-input::placeholder {
+            color: rgba(255,255,255,0.5);
+        }
+
+        .newsletter-btn {
+            background: none;
+            border: none;
+            color: var(--color-white);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.8rem;
+            cursor: pointer;
+            border-bottom: 1px solid transparent;
+            transition: var(--transition-fast);
+        }
+
+        .newsletter-btn:hover {
+            border-bottom: 1px solid var(--color-white);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .footer-col h4 {
+            color: var(--color-text);
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--color-accent);
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 1024px) {
+            .about { grid-template-columns: 1fr; padding: 4rem 2rem; }
+            .about-img { height: 400px; order: -1; }
+            .about-text { padding-right: 0; }
+            .lookbook-grid { display: flex; flex-direction: column; }
+            .lookbook-item { height: 500px !important; margin-top: 0 !important; }
+            nav { padding: 1.5rem 2rem; }
+            .nav-links { display: none; } /* Simplified for demo */
+            .menu-toggle { display: block; }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 3rem; }
+            .footer { flex-direction: column; gap: 2rem; }
+            .newsletter-form { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="logo">Prayasche</div>
+        <div class="nav-links">
+            <a href="#about">Philosophy</a>
+            <a href="#collections">Collections</a>
+            <a href="#journal">Journal</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <div class="menu-toggle">☰</div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-bg">
+            <!-- Placeholder: Moody fashion editorial image -->
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=2070&auto=format&fit=crop" alt="Prayasche Hero">
+        </div>
+        <div class="hero-content">
+            <h1 class="display-text">The Art of<br>Discipline</h1>
+            <p>Refined Aesthetics for the Modern Soul</p>
+        </div>
+    </section>
+
+    <!-- ABOUT / PHILOSOPHY -->
+    <section id="about" class="about reveal">
+        <div class="about-text">
+            <span class="subtitle">Our Philosophy</span>
+            <h2 class="section-title" style="text-align: left;">Quiet Luxury,<br>Timeless Effort.</h2>
+            <p>Prayasche is not about following trends. It is about the effort to refine oneself. We believe that true elegance lies in the details—the cut of a sleeve, the weight of a fabric, the silence of a color.</p>
+            <p>Designed for the urban individual who values substance over noise, our collections are a study in restraint and sophistication.</p>
+            <br>
+            <a href="#" style="border-bottom: 1px solid var(--color-text); padding-bottom: 5px;">Read Our Story</a>
+        </div>
+        <div class="about-img">
+            <img src="https://images.unsplash.com/photo-1532453288672-3a27e9be9efd?q=80&w=1964&auto=format&fit=crop" alt="Fabric Detail">
+        </div>
+    </section>
+
+    <!-- COLLECTIONS (LOOKBOOK) -->
+    <section id="collections" class="collections reveal">
+        <span class="subtitle">The Collection</span>
+        <h2 class="section-title">Autumn / Winter '24</h2>
+        
+        <div class="lookbook-grid">
+            <div class="lookbook-item item-1">
+                <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=1976&auto=format&fit=crop" alt="Collection 1">
+                <div class="lookbook-overlay">
+                    <h3>The Trench</h3>
+                    <p>Structured Elegance</p>
+                </div>
+            </div>
+            <div class="lookbook-item item-2">
+                <img src="https://images.unsplash.com/photo-1550614000-4b9519e02a48?q=80&w=1974&auto=format&fit=crop" alt="Collection 2">
+                <div class="lookbook-overlay">
+                    <h3>Evening Silk</h3>
+                    <p>Fluidity</p>
+                </div>
+            </div>
+            <div class="lookbook-item item-3">
+                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=2020&auto=format&fit=crop
